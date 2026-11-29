@@ -22,6 +22,7 @@
   var status = panel.querySelector('[data-download-status]');
   var tabs = panel.querySelector('[data-platform-tabs]');
   var grid = panel.querySelector('[data-platform-grid]');
+  var downloadNoun = panel.dataset.downloadNoun || '安装包';
 
   function architecture(name) {
     var value = name.toLowerCase();
@@ -55,15 +56,16 @@
     var name = asset.name.toLowerCase();
     if (!asset.browser_download_url || /(^|[._-])(source|sources|src)([._-]|$)/.test(name)) return false;
     if (/^source code\s*\.(zip|tar\.gz)$/.test(name)) return false;
-    return /\.(exe|msi|msix|dmg|pkg|appimage|deb|rpm|flatpak)$/.test(name) || /\.app\.tar\.(gz|zst)$/.test(name);
+    return /\.(exe|msi|msix|dmg|pkg|appimage|deb|rpm|flatpak|zip|tar\.gz)$/.test(name) || /\.app\.tar\.(gz|zst)$/.test(name);
   }
 
   function packageFormat(name) {
-    var match = name.match(/\.(app\.tar\.(?:gz|zst)|appimage|deb|rpm|flatpak|dmg|pkg|msi|msix|exe)$/i);
+    var match = name.match(/\.(app\.tar\.(?:gz|zst)|tar\.gz|appimage|deb|rpm|flatpak|dmg|pkg|msi|msix|exe|zip)$/i);
     if (!match) return '安装包';
     var formats = {
       'app.tar.gz': '应用压缩包',
       'app.tar.zst': '应用压缩包',
+      'tar.gz': 'TAR.GZ 压缩包',
       appimage: 'AppImage 安装包',
       deb: 'DEB 安装包',
       rpm: 'RPM 安装包',
@@ -72,12 +74,15 @@
       pkg: 'PKG 安装包',
       msi: 'MSI 安装程序',
       msix: 'MSIX 安装包',
-      exe: 'EXE 安装程序'
+      exe: 'EXE 安装程序',
+      zip: 'ZIP 压缩包'
     };
     return formats[match[1].toLowerCase()] || '安装包';
   }
 
   function packageVariant(name) {
+    if (/no[-_]?plugin/i.test(name)) return '无插件兼容版';
+    if (/\.tar\.gz$/i.test(name)) return '标准版压缩包';
     if (/webview2/i.test(name)) return '内置 WebView2';
     if (/portable|standalone/i.test(name)) return '便携版';
     if (/fixed|bundled|bundle/i.test(name)) return '完整安装包';
@@ -145,7 +150,7 @@
         link.setAttribute('aria-label', entry.baseLabel + '，下载 ' + entry.asset.name);
 
         var label = entry.baseLabel;
-        if (labelCounts[entry.baseLabel] > 1) {
+        if (labelCounts[entry.baseLabel] > 1 || panel.dataset.showPackageType === 'true') {
           label += ' · ' + entry.variantLabel;
           var variantKey = entry.baseLabel + '|' + entry.variantLabel;
           if (variantCounts[variantKey] > 1) {
@@ -156,7 +161,7 @@
         link.textContent = label;
         tabs.appendChild(link);
       });
-      status.textContent = '选择对应系统与架构的安装包；下载地址来自 GitHub 官方 Release。';
+      status.textContent = '选择对应系统与架构的' + downloadNoun + '；下载地址来自 GitHub 官方 Release。';
       status.classList.add('is-success');
     })
     .catch(function () {
