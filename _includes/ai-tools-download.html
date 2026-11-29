@@ -1,5 +1,79 @@
 <details class="download-accordion ai-product-accordion" name="download-products">
   <summary>
+    <span class="download-product-icon ai-product-icon"><img src="{{ '/assets/images/software-logos/openai.svg' | relative_url }}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="ai-product-fallback" hidden>GPT</span></span>
+    <span class="download-summary-copy"><strong class="download-accordion-name">ChatGPT Desktop</strong><span class="download-accordion-hint">ChatGPT 桌面客户端，集成 Chat、Work 与 Codex</span></span>
+    <span class="download-accordion-toggle" aria-hidden="true"></span>
+  </summary>
+  <section class="ai-tools-content" aria-label="ChatGPT Desktop 下载选项">
+    <div class="cc-download-heading">
+      <div><h2>下载选项</h2></div>
+      <a class="cc-release-link download-source-link" href="https://chatgpt.com/download/" target="_blank" rel="noopener noreferrer">
+        <span class="download-source-brand ai-source-openai"><img src="{{ '/assets/images/software-logos/openai.svg' | relative_url }}" alt="" loading="lazy"></span>
+        <span>官方网站</span>
+      </a>
+    </div>
+    <div class="cc-release-meta" data-model-release data-worker-url="https://cc-switch-release.leowishe.workers.dev/openai-model">GPT-6.2 Astra · 发布于 2026年11月17日</div>
+    <div class="download-source-note">选择对应系统的安装方式；下载入口来自 OpenAI 官方网站。</div>
+    <div class="ai-download-options">
+      <a href="https://get.microsoft.com/installer/download/9PLM9XGG6VKS?cid=website_cta_psi">Windows 安装器（Microsoft Store）</a>
+      <a href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT.dmg">macOS DMG</a>
+    </div>
+    <details class="ai-cli-tutorial">
+      <summary>Windows 命令行安装教程</summary>
+      <div class="ai-cli-method">
+        <strong>方式一：WinGet 安装</strong>
+        <p>适合可以访问 Microsoft Store 源、但希望通过命令安装的情况。用 PowerShell 运行：</p>
+        <pre><code>winget install --id 9PLM9XGG6VKS -s msstore</code></pre>
+      </div>
+      <div class="ai-cli-method">
+        <strong>方式二：官方 MSIX 离线部署</strong>
+        <p>如果设备无法访问 Store 源，可下载匹配架构的官方安装包和许可证文件：</p>
+        <div class="ai-download-options">
+          <a href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix">Windows x64 MSIX</a>
+          <a href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-arm64.msix">Windows ARM64 MSIX</a>
+          <a href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-License.xml">官方许可证 XML</a>
+        </div>
+        <ol>
+          <li>下载一个对应架构的 MSIX 和许可证 XML，放在同一文件夹。</li>
+          <li>将它们分别重命名为 <code>ChatGPT.msix</code> 和 <code>ChatGPT-License.xml</code>。</li>
+          <li>在该文件夹打开“以管理员身份运行”的 PowerShell，执行：</li>
+        </ol>
+        <pre><code>Add-AppxProvisionedPackage -Online `
+  -PackagePath .\ChatGPT.msix `
+  -LicensePath .\ChatGPT-License.xml `
+  -Regions all</code></pre>
+      </div>
+      <p class="ai-download-note">离线部署需要管理员权限；安装包为 OpenAI 官方 Store 签名版本，应用使用时仍需联网。OpenAI 暂未提供独立 MSI 或非 Store EXE 安装包。macOS 提供官方 DMG 直链。</p>
+    </details>
+  </section>
+</details>
+
+<details class="download-accordion ai-product-accordion" name="download-products">
+  <summary>
+    <span class="download-product-icon ai-product-icon"><img src="{{ '/assets/images/software-logos/claude.svg' | relative_url }}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="ai-product-fallback" hidden>C</span></span>
+    <span class="download-summary-copy"><strong class="download-accordion-name">Claude Desktop</strong><span class="download-accordion-hint">支持 Claude Code 与 Cowork 的桌面客户端</span></span>
+    <span class="download-accordion-toggle" aria-hidden="true"></span>
+  </summary>
+  <section class="ai-tools-content" aria-label="Claude Desktop 下载选项">
+    <div class="cc-download-heading">
+      <div><h2>下载选项</h2></div>
+      <a class="cc-release-link download-source-link" href="https://claude.com/download" target="_blank" rel="noopener noreferrer">
+        <span class="download-source-brand"><img src="{{ '/assets/images/software-logos/claude.svg' | relative_url }}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="download-source-fallback" hidden>C</span></span>
+        <span>官方网站</span>
+      </a>
+    </div>
+    <div class="cc-release-meta" data-model-release data-worker-url="https://cc-switch-release.leowishe.workers.dev/claude-model">Claude Fable 5.2 · 发布于 2026年11月9日</div>
+    <div class="download-source-note">按系统与架构选择安装包；下载地址来自 Anthropic 官方网站。</div>
+    <div class="ai-download-options">
+      <a href="https://claude.ai/api/desktop/win32/x64/setup/latest/redirect">Windows x64</a>
+      <a href="https://claude.ai/api/desktop/win32/arm64/setup/latest/redirect">Windows ARM64</a>
+      <a href="https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect">macOS 通用版</a>
+    </div>
+  </section>
+</details>
+
+<details class="download-accordion ai-product-accordion" name="download-products">
+  <summary>
     <span class="download-product-icon ai-product-icon"><img src="{{ '/assets/images/software-logos/gemini.ico' | relative_url }}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="ai-product-fallback" hidden>G</span></span>
     <span class="download-summary-copy"><strong class="download-accordion-name">Gemini Desktop</strong><span class="download-accordion-hint">Google Gemini 桌面客户端</span></span>
     <span class="download-accordion-toggle" aria-hidden="true"></span>
@@ -161,80 +235,10 @@
   </section>
 </details>
 
-<details class="download-accordion ai-product-accordion" name="download-products">
-  <summary>
-    <span class="download-product-icon ai-product-icon"><img src="{{ '/assets/images/software-logos/openai.svg' | relative_url }}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="ai-product-fallback" hidden>GPT</span></span>
-    <span class="download-summary-copy"><strong class="download-accordion-name">ChatGPT Desktop</strong><span class="download-accordion-hint">ChatGPT 桌面客户端，集成 Chat、Work 与 Codex</span></span>
-    <span class="download-accordion-toggle" aria-hidden="true"></span>
-  </summary>
-  <section class="ai-tools-content" aria-label="ChatGPT Desktop 下载选项">
-    <div class="cc-download-heading">
-      <div><h2>下载选项</h2></div>
-      <a class="cc-release-link download-source-link" href="https://chatgpt.com/download/" target="_blank" rel="noopener noreferrer">
-        <span class="download-source-brand ai-source-openai"><img src="{{ '/assets/images/software-logos/openai.svg' | relative_url }}" alt="" loading="lazy"></span>
-        <span>官方网站</span>
-      </a>
-    </div>
-    <div class="cc-release-meta" data-model-release data-worker-url="https://cc-switch-release.leowishe.workers.dev/openai-model">GPT-6.2 Astra · 发布于 2026年11月17日</div>
-    <div class="download-source-note">选择对应系统的安装方式；下载入口来自 OpenAI 官方网站。</div>
-    <div class="ai-download-options">
-      <a href="https://get.microsoft.com/installer/download/9PLM9XGG6VKS?cid=website_cta_psi">Windows 安装器（Microsoft Store）</a>
-      <a href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT.dmg">macOS DMG</a>
-    </div>
-    <details class="ai-cli-tutorial">
-      <summary>Windows 命令行安装教程</summary>
-      <div class="ai-cli-method">
-        <strong>方式一：WinGet 安装</strong>
-        <p>适合可以访问 Microsoft Store 源、但希望通过命令安装的情况。用 PowerShell 运行：</p>
-        <pre><code>winget install --id 9PLM9XGG6VKS -s msstore</code></pre>
-      </div>
-      <div class="ai-cli-method">
-        <strong>方式二：官方 MSIX 离线部署</strong>
-        <p>如果设备无法访问 Store 源，可下载匹配架构的官方安装包和许可证文件：</p>
-        <div class="ai-download-options">
-          <a href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-x64.msix">Windows x64 MSIX</a>
-          <a href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-arm64.msix">Windows ARM64 MSIX</a>
-          <a href="https://persistent.oaistatic.com/codex-app-prod/ChatGPT-License.xml">官方许可证 XML</a>
-        </div>
-        <ol>
-          <li>下载一个对应架构的 MSIX 和许可证 XML，放在同一文件夹。</li>
-          <li>将它们分别重命名为 <code>ChatGPT.msix</code> 和 <code>ChatGPT-License.xml</code>。</li>
-          <li>在该文件夹打开“以管理员身份运行”的 PowerShell，执行：</li>
-        </ol>
-        <pre><code>Add-AppxProvisionedPackage -Online `
-  -PackagePath .\ChatGPT.msix `
-  -LicensePath .\ChatGPT-License.xml `
-  -Regions all</code></pre>
-      </div>
-      <p class="ai-download-note">离线部署需要管理员权限；安装包为 OpenAI 官方 Store 签名版本，应用使用时仍需联网。OpenAI 暂未提供独立 MSI 或非 Store EXE 安装包。macOS 提供官方 DMG 直链。</p>
-    </details>
-  </section>
-</details>
+
 
 <script src="{{ '/assets/js/ai-model-releases.js' | relative_url }}" defer></script>
 
-<details class="download-accordion ai-product-accordion" name="download-products">
-  <summary>
-    <span class="download-product-icon ai-product-icon"><img src="{{ '/assets/images/software-logos/claude.svg' | relative_url }}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="ai-product-fallback" hidden>C</span></span>
-    <span class="download-summary-copy"><strong class="download-accordion-name">Claude Desktop</strong><span class="download-accordion-hint">支持 Claude Code 与 Cowork 的桌面客户端</span></span>
-    <span class="download-accordion-toggle" aria-hidden="true"></span>
-  </summary>
-  <section class="ai-tools-content" aria-label="Claude Desktop 下载选项">
-    <div class="cc-download-heading">
-      <div><h2>下载选项</h2></div>
-      <a class="cc-release-link download-source-link" href="https://claude.com/download" target="_blank" rel="noopener noreferrer">
-        <span class="download-source-brand"><img src="{{ '/assets/images/software-logos/claude.svg' | relative_url }}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="download-source-fallback" hidden>C</span></span>
-        <span>官方网站</span>
-      </a>
-    </div>
-    <div class="cc-release-meta" data-model-release data-worker-url="https://cc-switch-release.leowishe.workers.dev/claude-model">Claude Fable 5.2 · 发布于 2026年11月9日</div>
-    <div class="download-source-note">按系统与架构选择安装包；下载地址来自 Anthropic 官方网站。</div>
-    <div class="ai-download-options">
-      <a href="https://claude.ai/api/desktop/win32/x64/setup/latest/redirect">Windows x64</a>
-      <a href="https://claude.ai/api/desktop/win32/arm64/setup/latest/redirect">Windows ARM64</a>
-      <a href="https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect">macOS 通用版</a>
-    </div>
-  </section>
-</details>
+
 
 
