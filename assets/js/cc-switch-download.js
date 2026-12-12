@@ -18,6 +18,7 @@
   var apiUrl = panel.dataset.apiUrl;
   var workerUrl = (panel.dataset.workerUrl || '').trim();
   var releaseUrl = panel.dataset.releaseUrl;
+  var assetPrefix = (panel.dataset.assetPrefix || '').trim().toLowerCase();
   var meta = panel.querySelector('[data-release-meta]');
   var status = panel.querySelector('[data-download-status]');
   var tabs = panel.querySelector('[data-platform-tabs]');
@@ -108,7 +109,9 @@
 
   (workerUrl ? fetchRelease(workerUrl).catch(function () { return fetchRelease(apiUrl); }) : fetchRelease(apiUrl))
     .then(function (release) {
-      var assets = (release.assets || []).filter(isInstaller);
+      var assets = (release.assets || []).filter(isInstaller).filter(function (asset) {
+        return !assetPrefix || asset.name.toLowerCase().startsWith(assetPrefix);
+      });
       var entries = assets.map(function (asset) {
         var os = platform(asset.name);
         if (!os) return null;
